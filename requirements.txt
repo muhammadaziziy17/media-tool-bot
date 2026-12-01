@@ -1,0 +1,8 @@
+aiogram>=3.22,<4
+python-dotenv>=1.0
+psutil>=6.0
+# Ataylab versiya qotirilmagan: saytlar tez-tez o'zgaradi, har bir qayta
+# deployda eng yangi yt-dlp o'rnatiladi. [default] — YouTube uchun kerakli
+# yt-dlp-ejs skriptlarini olib keladi, curl-cffi esa TikTok/Instagram uchun
+# brauzerga o'xshab so'rov yuborishga (impersonation) kerak.
+yt-dlp[default,curl-cffi]
