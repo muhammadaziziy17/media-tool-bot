@@ -1,22 +1,23 @@
-# Fly.io sozlamasi. `app` nomini o'zingizniki bilan almashtiring (butun Fly bo'yicha yagona bo'lishi kerak).
-app = "media-bot-o-zgartiring"
-primary_region = "fra"
+# fly.toml app configuration file generated for media-tool-bot on 2026-12-01T19:57:44Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
-# 256 MB xotira ffmpeg uchun tor bo'lishi mumkin — swap zaxira beradi.
+app = 'media-tool-bot'
+primary_region = 'fra'
 swap_size_mb = 512
 
+[build]
 [env]
-  MAX_JOBS = "1"
+  MAX_JOBS = '1'
 
-# Bot webhook orqali ishlaydi: xabar yo'q paytda mashina to'xtaydi (pul sarflanmaydi),
-# Telegram so'rov yuborganda o'zi uyg'onadi.
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "256mb"
+  size = 'shared-cpu-1x'
+  memory = '256mb'
